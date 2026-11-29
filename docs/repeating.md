@@ -6,6 +6,7 @@ RecurrenceRule::createDaily($interval)
 RecurrenceRule::createWeekly($interval, Weekday::MONDAY, ...)
 RecurrenceRule::createMonthly($interval)                            # on the event's day of the month
 RecurrenceRule::createMonthlyOnWeekday(Weekday::FRIDAY, -1)          # e.g. the last Friday
+RecurrenceRule::createYearly($interval)                             # on the event's date
 ```
 
 Each repeats forever, unless given `withCount($times)` or `withUntil($time)`. Repeats keep the event's time of day in

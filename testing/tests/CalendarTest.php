@@ -88,6 +88,7 @@ $smoke->run("repeats are written as RRULEs, ending in UTC", function () use ($me
         "FREQ=MONTHLY" => RecurrenceRule::createMonthly()->withCount(2)->withUntil($until)->withCount(3)
             ->withUntil($until),
         "FREQ=MONTHLY;BYDAY=-1FR" => RecurrenceRule::createMonthlyOnWeekday(Weekday::FRIDAY, -1),
+        "FREQ=YEARLY;INTERVAL=2" => RecurrenceRule::createYearly(2),
     ];
 
     $expected["FREQ=MONTHLY;UNTIL=20270607T110000Z"] = $expected["FREQ=MONTHLY"];

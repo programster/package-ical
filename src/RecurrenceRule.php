@@ -1,7 +1,7 @@
 <?php
 
 /*
- * How an event repeats: every so many days, weeks or months, forever, or for a number of times, or until a time. The
+ * How an event repeats: every so many days, weeks, months or years, forever, or for a number of times, or until a time. The
  * times it repeats at keep the event's own time of day in its time zone, so a weekly 12:00 stays 12:00 when the clocks
  * change.
  */
@@ -30,7 +30,7 @@ final readonly class RecurrenceRule
     {
         if ($interval < 1)
         {
-            throw new \InvalidArgumentException("An event repeats every 1 or more days, weeks or months.");
+            throw new \InvalidArgumentException("An event repeats every 1 or more days, weeks, months or years.");
         }
 
         $this->m_frequency = $frequency;
@@ -97,6 +97,15 @@ final readonly class RecurrenceRule
         }
 
         return new RecurrenceRule("MONTHLY", $interval, $position . $day->value, 0, null);
+    }
+
+
+    /**
+     * Repeat every so many years, forever, on the event's date. One on 29 February only happens in leap years.
+     */
+    public static function createYearly(int $interval = 1) : RecurrenceRule
+    {
+        return new RecurrenceRule("YEARLY", $interval, "", 0, null);
     }
 
 

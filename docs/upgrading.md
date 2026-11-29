@@ -1,6 +1,9 @@
 Upgrading
 =========
 
+## 2.1.0
+Nothing needs to change. **New: `RecurrenceRule::createYearly()`.**
+
 ## 2.0.0
 A rewrite, as a small set of readonly, checked classes.
 

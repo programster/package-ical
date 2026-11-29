@@ -1,42 +1,23 @@
 <?php
 
+/*
+ * The people invited to an event.
+ */
+
 declare(strict_types = 1);
+
 namespace Programster\iCal;
 
+use Programster\Collections\AbstractReadonlyCollection;
 
-final class AttendeeCollection extends \ArrayObject
+
+/**
+ * @extends AbstractReadonlyCollection<Attendee>
+ */
+final readonly class AttendeeCollection extends AbstractReadonlyCollection
 {
-    public function __construct(Attendee ...$cars)
+    public function __construct(Attendee ...$attendees)
     {
-        parent::__construct($cars);
-    }
-
-
-    public function append($value)
-    {
-        if ($value instanceof Attendee)
-        {
-            parent::append($value);
-        }
-        else
-        {
-            throw new \Exception("Cannot append non Attendee to a " . __CLASS__);
-        }
-    }
-
-
-    public function offsetSet($key, $value)
-    {
-        if ($value instanceof Attendee)
-        {
-            parent::offsetSet($key, $value);
-        }
-        else
-        {
-            throw new \Exception("Cannot add a non Attendee value to a " . __CLASS__);
-        }
+        parent::__construct(...$attendees);
     }
 }
-
-
-

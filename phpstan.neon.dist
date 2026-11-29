@@ -1,0 +1,9 @@
+# PHPStan settings. Run with: vendor/bin/phpstan
+parameters:
+    level: max
+    phpVersion:
+        min: 80200
+        max: 80699
+    paths:
+        - src
+        - testing
